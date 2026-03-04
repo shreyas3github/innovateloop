@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Home | JobPortal{% endblock %}
+
+{% block content %}
+<!-- Admin Hero -->
+<section class="hero text-center"
+    style="padding: 3rem 0; background: linear-gradient(135deg, #1f2937 0%, #374151 100%);">
+    <div class="container hero-content">
+        <h1 class="slide-up">
+            <i class="bi bi-shield-check" style="font-size: 2rem;"></i>
+            Admin Control Center
+        </h1>
+        <p class="slide-up">Welcome, <strong id="welcomeName">Admin</strong>. Manage and monitor the entire platform.
+        </p>
+    </div>
+</section>
+
+<!-- Stats & Content -->
+<section class="py-5">
+    <div class="container">
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-1">
+                    <div class="icon-box" style="background: var(--primary);">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div>
+                        <h4 id="totalUsers">—</h4>
+                        <p>Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-2">
+                    <div class="icon-box" style="background: var(--success);">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+                    <div>
+                        <h4 id="totalJobs">—</h4>
+                        <p>Jobs</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-3">
+                    <div class="icon-box" style="background: var(--warning);">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div>
+                        <h4 id="totalApplications">—</h4>
+                        <p>Applications</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-4">
+                    <div class="icon-box" style="background: var(--danger);">
+                        <i class="bi bi-person-x"></i>
+                    </div>
+                    <div>
+                        <h4 id="blockedUsers">0</h4>
+                        <p>Blocked</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Distribution + Platform Info -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6 class="mb-3"><i class="bi bi-pie-chart text-primary"></i> User Distribution</h6>
+                        <div id="userDistribution">
+                            <div class="text-center py-3">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h6 class="mb-3"><i class="bi bi-activity text-success"></i> Platform Status</h6>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <div>
+                                <small class="text-muted">System</small>
+                                <div style="font-size: 0.9rem; font-weight: 600;">All operational</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-clock-fill text-info me-2"></i>
+                            <div>
+                                <small class="text-muted">Last check</small>
+                                <div style="font-size: 0.9rem; font-weight: 600;" id="lastCheckTime">—</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-shield-fill-check text-success me-2"></i>
+                            <div>
+                                <small class="text-muted">Security</small>
+                                <div style="font-size: 0.9rem; font-weight: 600;">No issues</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <h6 class="mb-3"><i class="bi bi-lightning-charge text-primary"></i> Quick Actions</h6>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <a href="/admin/users" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-people-fill" style="font-size: 2rem; color: var(--primary);"></i>
+                        <h6 class="mt-2 mb-1">Users</h6>
+                        <small class="text-muted">Manage all users</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="/admin/jobs" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-briefcase-fill" style="font-size: 2rem; color: var(--success);"></i>
+                        <h6 class="mt-2 mb-1">Jobs</h6>
+                        <small class="text-muted">Moderate listings</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="/admin/dashboard" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-graph-up-arrow" style="font-size: 2rem; color: var(--warning);"></i>
+                        <h6 class="mt-2 mb-1">Analytics</h6>
+                        <small class="text-muted">View detailed stats</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="/admin/dashboard" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-gear-fill" style="font-size: 2rem; color: var(--gray-600);"></i>
+                        <h6 class="mt-2 mb-1">Settings</h6>
+                        <small class="text-muted">Configuration</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/admin.js?v=2"></script>
+<script>
+    requireRole(['admin']);
+
+    const u = localStorage.getItem('username');
+    if (u) document.getElementById('welcomeName').textContent = u;
+    document.getElementById('lastCheckTime').textContent = new Date().toLocaleTimeString();
+</script>
+{% endblock %}

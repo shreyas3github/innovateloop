@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block title %}Job Details{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Job Details -->
+        <div class="col-lg-8">
+            <div class="card shadow-lg mb-4">
+                <div class="card-body p-4">
+                    <!-- Loading State -->
+                    <div id="loading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3 text-muted">Loading job details...</p>
+                    </div>
+
+                    <!-- Job Content -->
+                    <div id="jobContent" style="display: none;">
+                        <!-- Header -->
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <h2 id="jobTitle" class="mb-2"></h2>
+                                <div class="d-flex gap-3 flex-wrap" id="jobMeta">
+                                    <!-- Meta info will be inserted here -->
+                                </div>
+                            </div>
+                            <div id="companyLogo"></div>
+                        </div>
+
+                        <!-- Badges -->
+                        <div class="mb-4" id="jobBadges">
+                            <!-- Badges will be inserted here -->
+                        </div>
+
+                        <!-- Quick Info -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <div class="p-3 bg-light rounded">
+                                    <i class="bi bi-briefcase text-primary"></i>
+                                    <small class="d-block text-muted">Type</small>
+                                    <strong id="employmentType"></strong>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3 bg-light rounded">
+                                    <i class="bi bi-bar-chart text-success"></i>
+                                    <small class="d-block text-muted">Level</small>
+                                    <strong id="experienceLevel"></strong>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3 bg-light rounded">
+                                    <i class="bi bi-geo-alt text-danger"></i>
+                                    <small class="d-block text-muted">Location</small>
+                                    <strong id="location"></strong>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3 bg-light rounded">
+                                    <i class="bi bi-house text-info"></i>
+                                    <small class="d-block text-muted">Work Mode</small>
+                                    <strong id="remoteOption"></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <h5 class="text-gradient mb-3">Job Description</h5>
+                            <div id="description" class="text-muted"></div>
+                        </div>
+
+                        <!-- Requirements -->
+                        <div class="mb-4" id="requirementsSection" style="display: none;">
+                            <h5 class="text-gradient mb-3">Requirements</h5>
+                            <div id="requirements" class="text-muted"></div>
+                        </div>
+
+                        <!-- Responsibilities -->
+                        <div class="mb-4" id="responsibilitiesSection" style="display: none;">
+                            <h5 class="text-gradient mb-3">Responsibilities</h5>
+                            <div id="responsibilities" class="text-muted"></div>
+                        </div>
+
+                        <!-- Benefits -->
+                        <div class="mb-4" id="benefitsSection" style="display: none;">
+                            <h5 class="text-gradient mb-3">Benefits</h5>
+                            <div id="benefits" class="d-flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Application Deadline -->
+                        <div class="mb-4" id="deadlineSection" style="display: none;">
+                            <div class="alert alert-warning">
+                                <i class="bi bi-clock"></i> <strong>Application Deadline:</strong> <span
+                                    id="deadline"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="errorState" style="display: none;" class="text-center py-5">
+                        <i class="bi bi-exclamation-circle text-danger" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3">Job Not Found</h5>
+                        <p class="text-muted">This job may have been removed or the link is invalid.</p>
+                        <a href="/jobseeker/search" class="btn btn-primary">Browse All Jobs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Apply Card -->
+            <div class="card shadow mb-4" id="applyCard" style="display: none;">
+                <div class="card-body text-center p-4">
+                    <div id="salaryInfo" class="mb-3"></div>
+
+                    <button id="applyBtn" class="btn btn-primary btn-lg w-100 mb-3">
+                        <i class="bi bi-send"></i> Apply Now
+                    </button>
+
+                    <button id="saveBtn" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-bookmark"></i> Save for Later
+                    </button>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <small class="text-muted">
+                            <i class="bi bi-eye"></i> <span id="viewsCount">0</span> views
+                        </small>
+                        <br>
+                        <small class="text-muted">
+                            <i class="bi bi-people"></i> <span id="applicantsCount">0</span> applicants
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Info -->
+            <div class="card shadow" id="companyCard" style="display: none;">
+                <div class="card-body p-4">
+                    <h5 class="mb-3">About the Company</h5>
+                    <h6 id="companyName"></h6>
+                    <p id="companyDescription" class="text-muted small"></p>
+                    <div id="companyDetails" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Apply for Job</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to apply for <strong id="modalJobTitle"></strong>?</p>
+                <div class="mb-3">
+                    <label for="coverLetter" class="form-label">Cover Letter (Optional)</label>
+                    <textarea class="form-control" id="coverLetter" rows="5"
+                        placeholder="Tell the employer why you're a great fit for this role..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmApplyBtn">
+                    <span id="applyText">Submit Application</span>
+                    <span id="applySpinner" class="spinner-border spinner-border-sm" style="display: none;"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const jobId = new URLSearchParams(window.location.search).get('id');
+    let currentJob = null;
+
+    async function loadJobDetails() {
+        if (!jobId) {
+            showError();
+            return;
+        }
+
+        try {
+            const job = await apiRequest(`/api/jobs/${jobId}/`, 'GET', null, false);
+            if (job) {
+                currentJob = job;
+                displayJob(job);
+            } else {
+                showError();
+            }
+        } catch (error) {
+            console.error('Error loading job:', error);
+            showError();
+        }
+    }
+
+    function displayJob(job) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('jobContent').style.display = 'block';
+        document.getElementById('applyCard').style.display = 'block';
+        document.getElementById('companyCard').style.display = 'block';
+
+        // Title and meta
+        document.getElementById('jobTitle').textContent = job.title;
+        document.getElementById('jobMeta').innerHTML = `
+            <span><i class="bi bi-building"></i> ${job.employer.company_name}</span>
+            <span><i class="bi bi-calendar"></i> Posted ${formatDate(job.created_at)}</span>
+        `;
+
+        // Badges
+        let badges = '';
+        if (job.is_featured) badges += '<span class="badge badge-gradient me-2">Featured</span>';
+        if (job.is_active) badges += '<span class="badge badge-success me-2">Active</span>';
+        document.getElementById('jobBadges').innerHTML = badges;
+
+        // Quick info
+        document.getElementById('employmentType').textContent = formatEmploymentType(job.employment_type);
+        document.getElementById('experienceLevel').textContent = formatExperienceLevel(job.experience_level);
+        document.getElementById('location').textContent = job.location;
+        document.getElementById('remoteOption').textContent = formatRemoteOption(job.remote_option);
+
+        // Description
+        document.getElementById('description').innerHTML = formatText(job.description);
+
+        // Requirements
+        if (job.requirements) {
+            document.getElementById('requirementsSection').style.display = 'block';
+            document.getElementById('requirements').innerHTML = formatText(job.requirements);
+        }
+
+        // Responsibilities
+        if (job.responsibilities) {
+            document.getElementById('responsibilitiesSection').style.display = 'block';
+            document.getElementById('responsibilities').innerHTML = formatText(job.responsibilities);
+        }
+
+        // Benefits
+        if (job.benefits && job.benefits.length > 0) {
+            document.getElementById('benefitsSection').style.display = 'block';
+            document.getElementById('benefits').innerHTML = job.benefits.map(b =>
+                `<span class="badge bg-light text-dark"><i class="bi bi-check-circle-fill text-success"></i> ${b}</span>`
+            ).join('');
+        }
+
+        // Deadline
+        if (job.application_deadline) {
+            document.getElementById('deadlineSection').style.display = 'block';
+            document.getElementById('deadline').textContent = new Date(job.application_deadline).toLocaleDateString();
+        }
+
+        // Salary
+        let salaryText = 'Salary not disclosed';
+        if (job.salary_display) {
+            salaryText = job.salary_display;
+        } else if (job.salary_min && job.salary_max) {
+            salaryText = `$${job.salary_min.toLocaleString()} - $${job.salary_max.toLocaleString()}`;
+        } else if (job.salary_min) {
+            salaryText = `From $${job.salary_min.toLocaleString()}`;
+        }
+        document.getElementById('salaryInfo').innerHTML = `<h4 class="text-gradient mb-0">${salaryText}</h4>`;
+
+        // Stats
+        document.getElementById('viewsCount').textContent = job.views_count || 0;
+        document.getElementById('applicantsCount').textContent = job.applications_count || 0;
+
+        // Company info
+        document.getElementById('companyName').textContent = job.employer.company_name;
+        document.getElementById('companyDescription').textContent = job.employer.company_description || 'No description available';
+
+        let companyDetails = '';
+        if (job.employer.industry) companyDetails += `<small class="d-block"><i class="bi bi-tag"></i> ${job.employer.industry}</small>`;
+        if (job.employer.website) companyDetails += `<small class="d-block"><i class="bi bi-globe"></i> <a href="${job.employer.website}" target="_blank">Visit Website</a></small>`;
+        document.getElementById('companyDetails').innerHTML = companyDetails;
+    }
+
+    function showError() {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('errorState').style.display = 'block';
+    }
+
+    function formatText(text) {
+        return text.replace(/\n/g, '<br>');
+    }
+
+    function formatEmploymentType(type) {
+        const types = {
+            'full-time': 'Full-time',
+            'part-time': 'Part-time',
+            'contract': 'Contract',
+            'internship': 'Internship',
+            'freelance': 'Freelance'
+        };
+        return types[type] || type;
+    }
+
+    function formatExperienceLevel(level) {
+        const levels = {
+            'entry': 'Entry Level',
+            'mid': 'Mid Level',
+            'senior': 'Senior Level',
+            'executive': 'Executive'
+        };
+        return levels[level] || level;
+    }
+
+    function formatRemoteOption(option) {
+        const options = {
+            'on-site': 'On-site',
+            'remote': 'Remote',
+            'hybrid': 'Hybrid'
+        };
+        return options[option] || option;
+    }
+
+    // Apply button
+    document.getElementById('applyBtn').addEventListener('click', function () {
+        const role = localStorage.getItem('user_role');
+        if (!role) {
+            toast.show('Please login to apply for jobs', 'warning');
+            setTimeout(() => window.location.href = '/auth/login', 1500);
+            return;
+        }
+        if (role !== 'jobseeker') {
+            toast.show('Only job seekers can apply for jobs', 'error');
+            return;
+        }
+
+        document.getElementById('modalJobTitle').textContent = currentJob.title;
+        const modal = new bootstrap.Modal(document.getElementById('applyModal'));
+        modal.show();
+    });
+
+    // Confirm apply
+    document.getElementById('confirmApplyBtn').addEventListener('click', async function () {
+        const applyText = document.getElementById('applyText');
+        const applySpinner = document.getElementById('applySpinner');
+
+        applyText.style.display = 'none';
+        applySpinner.style.display = 'inline-block';
+
+        try {
+            const coverLetter = document.getElementById('coverLetter').value;
+            const response = await apiRequest('/api/jobseeker/apply/', 'POST', {
+                job_id: jobId,
+                cover_letter: coverLetter
+            });
+
+            if (response) {
+                toast.show('Application submitted successfully!', 'success');
+                bootstrap.Modal.getInstance(document.getElementById('applyModal')).hide();
+                document.getElementById('applyBtn').disabled = true;
+                document.getElementById('applyBtn').innerHTML = '<i class="bi bi-check-circle"></i> Applied';
+            }
+        } catch (error) {
+            toast.show(error.message || 'Failed to submit application', 'error');
+        } finally {
+            applyText.style.display = 'inline';
+            applySpinner.style.display = 'none';
+        }
+    });
+
+    // Save button
+    document.getElementById('saveBtn').addEventListener('click', function () {
+        toast.show('Save feature coming soon!', 'info');
+    });
+
+    // Load job on page load
+    document.addEventListener('DOMContentLoaded', loadJobDetails);
+</script>
+{% endblock %}

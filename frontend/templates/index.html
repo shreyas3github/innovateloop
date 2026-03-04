@@ -1,0 +1,498 @@
+{% extends "base.html" %}
+
+{% block title %}JobPortal — Find Your Dream Job{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section
+    style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0e7490 100%); padding: 5rem 0 4rem; position: relative; overflow: hidden;">
+    <!-- Subtle pattern overlay -->
+    <div
+        style="position: absolute; inset: 0; opacity: 0.05; background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <!-- Left: Text Content -->
+            <div class="col-lg-6">
+                <div
+                    style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 20px; margin-bottom: 1.5rem; font-size: 0.8rem; color: #bae6fd;">
+                    <i class="bi bi-stars" style="color: #fbbf24;"></i>
+                    Trusted by 10,000+ professionals
+                </div>
+
+                <h1
+                    style="font-size: 3rem; font-weight: 800; color: white; line-height: 1.15; letter-spacing: -1px; margin-bottom: 1.2rem;">
+                    Find the career<br>
+                    <span
+                        style="background: linear-gradient(135deg, #38bdf8, #2dd4bf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">you
+                        deserve</span>
+                </h1>
+
+                <p style="font-size: 1.1rem; color: #94a3b8; line-height: 1.7; max-width: 480px; margin-bottom: 2rem;">
+                    Connect with top employers, explore thousands of opportunities, and take the next step in your
+                    professional journey.
+                </p>
+
+                <!-- Search Bar -->
+                <div id="heroSearchBar"
+                    style="background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 6px; display: flex; gap: 6px; max-width: 520px;">
+                    <div style="flex: 1; position: relative;">
+                        <i class="bi bi-search"
+                            style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #64748b;"></i>
+                        <input type="text" id="heroSearch" placeholder="Job title or keyword..."
+                            style="width: 100%; padding: 12px 14px 12px 40px; border: none; background: rgba(255,255,255,0.9); border-radius: 10px; font-size: 0.95rem; outline: none; color: #0f172a;">
+                    </div>
+                    <button onclick="performHeroSearch()"
+                        style="background: linear-gradient(135deg, #1e40af, #0891b2); color: white; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; white-space: nowrap; transition: opacity 0.2s;"
+                        onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                        Search
+                    </button>
+                </div>
+
+                <!-- Live Stats -->
+                <div style="display: flex; gap: 2rem; margin-top: 2.5rem;">
+                    <div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: white;" id="statJobs">0</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">Active Jobs</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: white;" id="statCompanies">0</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">Companies</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: white;" id="statSeekers">0</div>
+                        <div style="font-size: 0.8rem; color: #64748b;">Job Seekers</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Illustration -->
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="max-width: 440px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));">
+                    <!-- Browser window -->
+                    <rect x="60" y="40" width="380" height="300" rx="16" fill="#1e293b" stroke="#334155"
+                        stroke-width="1.5" />
+                    <circle cx="90" cy="62" r="5" fill="#ef4444" />
+                    <circle cx="108" cy="62" r="5" fill="#f59e0b" />
+                    <circle cx="126" cy="62" r="5" fill="#22c55e" />
+                    <rect x="60" y="78" width="380" height="262" rx="0" fill="#0f172a" />
+                    <!-- Profile card -->
+                    <rect x="90" y="100" width="150" height="180" rx="12" fill="#1e293b" stroke="#334155"
+                        stroke-width="1" />
+                    <circle cx="165" cy="145" r="25" fill="#0891b2" opacity="0.3" />
+                    <circle cx="165" cy="145" r="18" fill="#0891b2" />
+                    <rect x="125" y="182" width="80" height="8" rx="4" fill="#475569" />
+                    <rect x="115" y="198" width="100" height="6" rx="3" fill="#334155" />
+                    <rect x="105" y="215" width="50" height="22" rx="6" fill="#1e40af" />
+                    <rect x="160" y="215" width="50" height="22" rx="6" fill="transparent" stroke="#1e40af"
+                        stroke-width="1.5" />
+                    <rect x="110" y="248" width="100" height="4" rx="2" fill="#334155" />
+                    <rect x="110" y="258" width="70" height="4" rx="2" fill="#334155" />
+                    <!-- Job cards -->
+                    <rect x="260" y="100" width="160" height="52" rx="8" fill="#1e293b" stroke="#334155"
+                        stroke-width="1" />
+                    <rect x="275" y="112" width="70" height="7" rx="3" fill="#38bdf8" />
+                    <rect x="275" y="126" width="110" height="5" rx="2" fill="#475569" />
+                    <rect x="275" y="136" width="45" height="5" rx="2" fill="#334155" />
+                    <circle cx="400" cy="126" r="8" fill="#22c55e" opacity="0.2" />
+                    <path d="M397 126l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" />
+
+                    <rect x="260" y="165" width="160" height="52" rx="8" fill="#1e293b" stroke="#1e40af"
+                        stroke-width="1.5" />
+                    <rect x="275" y="177" width="85" height="7" rx="3" fill="#38bdf8" />
+                    <rect x="275" y="191" width="100" height="5" rx="2" fill="#475569" />
+                    <rect x="275" y="201" width="55" height="5" rx="2" fill="#334155" />
+                    <rect x="383" y="180" width="22" height="22" rx="4" fill="#1e40af" />
+                    <path d="M390 188l4 4 4-4" stroke="white" stroke-width="1.5" fill="none"
+                        transform="rotate(-90 394 191)" />
+
+                    <rect x="260" y="230" width="160" height="52" rx="8" fill="#1e293b" stroke="#334155"
+                        stroke-width="1" />
+                    <rect x="275" y="242" width="60" height="7" rx="3" fill="#38bdf8" />
+                    <rect x="275" y="256" width="90" height="5" rx="2" fill="#475569" />
+                    <rect x="275" y="266" width="40" height="5" rx="2" fill="#334155" />
+                    <!-- Floating elements -->
+                    <circle cx="45" cy="150" r="20" fill="#1e40af" opacity="0.15" />
+                    <circle cx="460" cy="100" r="15" fill="#0891b2" opacity="0.15" />
+                    <rect x="430" y="290" width="35" height="35" rx="8" fill="#f59e0b" opacity="0.1" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== HOW IT WORKS ===== -->
+<section style="padding: 5rem 0; background: #f8fafc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-size: 2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">How It Works</h2>
+            <p style="color: #64748b; font-size: 1rem; max-width: 500px; margin: 0.5rem auto 0;">Three simple steps to
+                your next opportunity</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div style="text-align: center; padding: 2rem 1.5rem;">
+                    <div
+                        style="width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #eff6ff, #dbeafe); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+                        <i class="bi bi-person-plus-fill" style="font-size: 1.5rem; color: #1e40af;"></i>
+                    </div>
+                    <div
+                        style="font-size: 0.75rem; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Step 1</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Create Account</h5>
+                    <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6;">Sign up as a job seeker or employer
+                        in just a few seconds</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="text-align: center; padding: 2rem 1.5rem;">
+                    <div
+                        style="width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #ecfdf5, #d1fae5); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+                        <i class="bi bi-search-heart" style="font-size: 1.5rem; color: #059669;"></i>
+                    </div>
+                    <div
+                        style="font-size: 0.75rem; font-weight: 700; color: #059669; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Step 2</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Search & Apply</h5>
+                    <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6;">Browse jobs by category, location,
+                        or keyword and apply instantly</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="text-align: center; padding: 2rem 1.5rem;">
+                    <div
+                        style="width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #fef3c7, #fde68a); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+                        <i class="bi bi-trophy-fill" style="font-size: 1.5rem; color: #d97706;"></i>
+                    </div>
+                    <div
+                        style="font-size: 0.75rem; font-weight: 700; color: #d97706; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                        Step 3</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Get Hired</h5>
+                    <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6;">Land your dream job and start your
+                        next career chapter today</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== CATEGORIES ===== -->
+<section style="padding: 5rem 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-size: 2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">Popular Categories
+            </h2>
+            <p style="color: #64748b; font-size: 1rem; max-width: 500px; margin: 0.5rem auto 0;">Explore jobs across
+                industries</p>
+        </div>
+
+        <div class="row g-3" id="categoriesGrid">
+            <!-- Populated by JS, fallback static -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s; cursor: pointer;"
+                    onmouseover="this.style.borderColor='#1e40af'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(30,64,175,0.1)'"
+                    onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform=''; this.style.boxShadow=''">
+                    <i class="bi bi-code-slash" style="font-size: 1.5rem; color: #1e40af;"></i>
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.85rem; margin-top: 0.5rem;">Technology
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s; cursor: pointer;"
+                    onmouseover="this.style.borderColor='#059669'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(5,150,105,0.1)'"
+                    onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform=''; this.style.boxShadow=''">
+                    <i class="bi bi-graph-up-arrow" style="font-size: 1.5rem; color: #059669;"></i>
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.85rem; margin-top: 0.5rem;">Finance</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s; cursor: pointer;"
+                    onmouseover="this.style.borderColor='#dc2626'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(220,38,38,0.1)'"
+                    onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform=''; this.style.boxShadow=''">
+                    <i class="bi bi-heart-pulse" style="font-size: 1.5rem; color: #dc2626;"></i>
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.85rem; margin-top: 0.5rem;">Healthcare
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s; cursor: pointer;"
+                    onmouseover="this.style.borderColor='#7c3aed'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(124,58,237,0.1)'"
+                    onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform=''; this.style.boxShadow=''">
+                    <i class="bi bi-palette" style="font-size: 1.5rem; color: #7c3aed;"></i>
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.85rem; margin-top: 0.5rem;">Design</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s; cursor: pointer;"
+                    onmouseover="this.style.borderColor='#d97706'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(217,119,6,0.1)'"
+                    onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform=''; this.style.boxShadow=''">
+                    <i class="bi bi-megaphone" style="font-size: 1.5rem; color: #d97706;"></i>
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.85rem; margin-top: 0.5rem;">Marketing
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; transition: all 0.2s; cursor: pointer;"
+                    onmouseover="this.style.borderColor='#0891b2'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(8,145,178,0.1)'"
+                    onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform=''; this.style.boxShadow=''">
+                    <i class="bi bi-mortarboard" style="font-size: 1.5rem; color: #0891b2;"></i>
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.85rem; margin-top: 0.5rem;">Education
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== WHY JOBPORTAL ===== -->
+<section style="padding: 5rem 0; background: #f8fafc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-size: 2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">Why JobPortal?</h2>
+            <p style="color: #64748b; font-size: 1rem; max-width: 500px; margin: 0.5rem auto 0;">Built for professionals
+                who value simplicity</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.8rem; height: 100%; transition: box-shadow 0.2s;"
+                    onmouseover="this.style.boxShadow='0 8px 25px rgba(0,0,0,0.06)'"
+                    onmouseout="this.style.boxShadow='none'">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #dbeafe, #bfdbfe); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="bi bi-lightning-charge-fill" style="color: #1e40af;"></i>
+                    </div>
+                    <h6 style="font-weight: 700; color: #0f172a;">Fast & Simple</h6>
+                    <p style="color: #64748b; font-size: 0.85rem; line-height: 1.6; margin: 0;">Apply to jobs in seconds
+                        with a streamlined, no-fuss process</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.8rem; height: 100%; transition: box-shadow 0.2s;"
+                    onmouseover="this.style.boxShadow='0 8px 25px rgba(0,0,0,0.06)'"
+                    onmouseout="this.style.boxShadow='none'">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #d1fae5, #a7f3d0); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="bi bi-shield-check" style="color: #059669;"></i>
+                    </div>
+                    <h6 style="font-weight: 700; color: #0f172a;">Verified Employers</h6>
+                    <p style="color: #64748b; font-size: 0.85rem; line-height: 1.6; margin: 0;">Every company on our
+                        platform is verified for authenticity</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.8rem; height: 100%; transition: box-shadow 0.2s;"
+                    onmouseover="this.style.boxShadow='0 8px 25px rgba(0,0,0,0.06)'"
+                    onmouseout="this.style.boxShadow='none'">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #fef3c7, #fde68a); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="bi bi-bar-chart-line-fill" style="color: #d97706;"></i>
+                    </div>
+                    <h6 style="font-weight: 700; color: #0f172a;">Track Progress</h6>
+                    <p style="color: #64748b; font-size: 0.85rem; line-height: 1.6; margin: 0;">Monitor your
+                        applications and get real-time status updates</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.8rem; height: 100%; transition: box-shadow 0.2s;"
+                    onmouseover="this.style.boxShadow='0 8px 25px rgba(0,0,0,0.06)'"
+                    onmouseout="this.style.boxShadow='none'">
+                    <div
+                        style="width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #ede9fe, #ddd6fe); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="bi bi-globe2" style="color: #7c3aed;"></i>
+                    </div>
+                    <h6 style="font-weight: 700; color: #0f172a;">Remote Ready</h6>
+                    <p style="color: #64748b; font-size: 0.85rem; line-height: 1.6; margin: 0;">Find remote, hybrid, and
+                        on-site opportunities worldwide</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== GET STARTED / ROLE CARDS ===== -->
+<section style="padding: 5rem 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 style="font-size: 2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">Get Started Today
+            </h2>
+            <p style="color: #64748b; font-size: 1rem; max-width: 500px; margin: 0.5rem auto 0;">Choose your path and
+                join thousands of professionals</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Job Seeker Card -->
+            <div class="col-md-6 col-lg-5">
+                <div style="background: linear-gradient(135deg, #0f172a, #1e3a5f); border-radius: 18px; padding: 2.5rem; color: white; position: relative; overflow: hidden; height: 100%;"
+                    onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px rgba(15,23,42,0.3)'"
+                    onmouseout="this.style.transform=''; this.style.boxShadow=''" style="transition: all 0.3s;">
+                    <div
+                        style="position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; background: rgba(56,189,248,0.08); border-radius: 50%;">
+                    </div>
+                    <div
+                        style="width: 52px; height: 52px; border-radius: 12px; background: rgba(56,189,248,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                        <i class="bi bi-person-workspace" style="font-size: 1.3rem; color: #38bdf8;"></i>
+                    </div>
+                    <h4 style="font-weight: 700; margin-bottom: 0.5rem;">I'm a Job Seeker</h4>
+                    <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">Create your
+                        profile, upload your resume, and discover opportunities that match your skills.</p>
+                    <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem;">
+                        <li style="color: #cbd5e1; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                            <i class="bi bi-check-circle-fill" style="color: #22c55e; margin-right: 8px;"></i>Browse
+                            thousands of jobs
+                        </li>
+                        <li style="color: #cbd5e1; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                            <i class="bi bi-check-circle-fill" style="color: #22c55e; margin-right: 8px;"></i>One-click
+                            apply
+                        </li>
+                        <li style="color: #cbd5e1; font-size: 0.85rem;">
+                            <i class="bi bi-check-circle-fill" style="color: #22c55e; margin-right: 8px;"></i>Track your
+                            applications
+                        </li>
+                    </ul>
+                    <a href="/auth/register?role=jobseeker"
+                        style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #1e40af, #0891b2); color: white; padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: opacity 0.2s;"
+                        onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                        Sign Up Free <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Employer Card -->
+            <div class="col-md-6 col-lg-5">
+                <div style="background: white; border: 2px solid #e2e8f0; border-radius: 18px; padding: 2.5rem; position: relative; overflow: hidden; height: 100%;"
+                    onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.08)'; this.style.borderColor='#1e40af'"
+                    onmouseout="this.style.transform=''; this.style.boxShadow=''; this.style.borderColor='#e2e8f0'"
+                    style="transition: all 0.3s;">
+                    <div
+                        style="position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; background: rgba(245,158,11,0.06); border-radius: 50%;">
+                    </div>
+                    <div
+                        style="width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, #fef3c7, #fde68a); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;">
+                        <i class="bi bi-building" style="font-size: 1.3rem; color: #d97706;"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">I'm an Employer</h4>
+                    <p style="color: #64748b; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">Post job
+                        listings, review applicants, and find the best talent for your team.</p>
+                    <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem;">
+                        <li style="color: #475569; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                            <i class="bi bi-check-circle-fill" style="color: #22c55e; margin-right: 8px;"></i>Post
+                            unlimited jobs
+                        </li>
+                        <li style="color: #475569; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                            <i class="bi bi-check-circle-fill" style="color: #22c55e; margin-right: 8px;"></i>Review
+                            applicants easily
+                        </li>
+                        <li style="color: #475569; font-size: 0.85rem;">
+                            <i class="bi bi-check-circle-fill" style="color: #22c55e; margin-right: 8px;"></i>Company
+                            dashboard
+                        </li>
+                    </ul>
+                    <a href="/auth/register?role=employer"
+                        style="display: inline-flex; align-items: center; gap: 6px; background: #0f172a; color: white; padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: opacity 0.2s;"
+                        onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+                        Start Hiring <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== FINAL CTA ===== -->
+<section style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0e7490 100%); padding: 4rem 0;">
+    <div class="container text-center">
+        <h2 style="font-size: 2rem; font-weight: 800; color: white; margin-bottom: 0.8rem; letter-spacing: -0.5px;">
+            Ready to take the next step?</h2>
+        <p style="color: #94a3b8; font-size: 1rem; max-width: 480px; margin: 0 auto 2rem;">
+            Join thousands of professionals who've found their perfect match on JobPortal.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="/auth/register"
+                style="background: white; color: #0f172a; padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: all 0.2s;"
+                onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+                Create Account
+            </a>
+            <a href="/jobseeker/search"
+                style="background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.3); padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;"
+                onmouseover="this.style.borderColor='rgba(255,255,255,0.6)'"
+                onmouseout="this.style.borderColor='rgba(255,255,255,0.3)'">
+                Browse Jobs
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    // Load live stats
+    async function loadStats() {
+        try {
+            const stats = await apiRequest('/api/admin/dashboard/', 'GET', null, false);
+            if (stats) {
+                animateCounter('statJobs', stats.total_jobs || 0);
+                animateCounter('statCompanies', stats.total_employers || 0);
+                animateCounter('statSeekers', stats.total_jobseekers || 0);
+            }
+        } catch (e) {
+            // Fallback if API not available
+            animateCounter('statJobs', 150);
+            animateCounter('statCompanies', 45);
+            animateCounter('statSeekers', 1200);
+        }
+    }
+
+    function animateCounter(id, target) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const duration = 1500;
+        const start = performance.now();
+
+        function update(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.floor(eased * target);
+
+            if (target >= 1000) {
+                el.textContent = (value / 1000).toFixed(1) + 'K+';
+            } else {
+                el.textContent = value + '+';
+            }
+
+            if (progress < 1) requestAnimationFrame(update);
+        }
+
+        requestAnimationFrame(update);
+    }
+
+    // Hero search
+    function performHeroSearch() {
+        const query = document.getElementById('heroSearch').value.trim();
+        if (query) {
+            window.location.href = `/jobseeker/search?q=${encodeURIComponent(query)}`;
+        } else {
+            window.location.href = '/jobseeker/search';
+        }
+    }
+
+    // Enter key for search
+    document.getElementById('heroSearch')?.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') performHeroSearch();
+    });
+
+    // Load stats on page load
+    document.addEventListener('DOMContentLoaded', loadStats);
+</script>
+{% endblock %}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Find your dream job or hire top talent on JobPortal - The professional job search platform">
+    <meta name="keywords" content="jobs, careers, employment, hiring, recruitment">
+    <title>{% block title %}JobPortal - Find Your Dream Job{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="/static/vendor/css/bootstrap.min.css?v=2" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="/static/vendor/css/bootstrap-icons.css?v=2">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg"
+        style="background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0;">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/" id="navBrandLink"
+                style="font-size: 1.4rem;">
+                <span
+                    style="background: linear-gradient(135deg, #1e40af, #0891b2); color: white; width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;">
+                    <i class="bi bi-briefcase-fill"></i>
+                </span>
+                <span
+                    style="background: linear-gradient(135deg, #1e40af, #0891b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; letter-spacing: -0.5px;">JobPortal</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" style="font-size: 1.2rem;">
+                <i class="bi bi-list" style="color: #0f172a;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1" id="navbarLinks">
+                    <!-- Dynamically populated by JS -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer style="background: #0f172a; color: #94a3b8; padding: 3rem 0 1.5rem; margin-top: 4rem;">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Brand -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span
+                            style="background: linear-gradient(135deg, #1e40af, #0891b2); color: white; width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </span>
+                        <span style="color: white; font-weight: 700; font-size: 1.2rem;">JobPortal</span>
+                    </div>
+                    <p style="font-size: 0.9rem; line-height: 1.6; max-width: 300px; color: #64748b;">
+                        Your gateway to finding the perfect job or hiring top talent. Connect with opportunities that
+                        match your skills.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" style="color: #64748b; font-size: 1.1rem; transition: color 0.2s;"
+                            onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" style="color: #64748b; font-size: 1.1rem; transition: color 0.2s;"
+                            onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="#" style="color: #64748b; font-size: 1.1rem; transition: color 0.2s;"
+                            onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="#" style="color: #64748b; font-size: 1.1rem; transition: color 0.2s;"
+                            onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-6 col-lg-2 col-md-3">
+                    <h6
+                        style="color: #e2e8f0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
+                        Job Seekers</h6>
+                    <ul class="list-unstyled" style="font-size: 0.9rem;">
+                        <li class="mb-2"><a href="/jobseeker/search"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">Browse
+                                Jobs</a></li>
+                        <li class="mb-2"><a href="/jobseeker/dashboard"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'"
+                                onmouseout="this.style.color='#64748b'">Dashboard</a></li>
+                        <li class="mb-2"><a href="/jobseeker/applications"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'"
+                                onmouseout="this.style.color='#64748b'">Applications</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2 col-md-3">
+                    <h6
+                        style="color: #e2e8f0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
+                        Employers</h6>
+                    <ul class="list-unstyled" style="font-size: 0.9rem;">
+                        <li class="mb-2"><a href="/employer/post-job"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">Post a
+                                Job</a></li>
+                        <li class="mb-2"><a href="/employer/dashboard"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'"
+                                onmouseout="this.style.color='#64748b'">Dashboard</a></li>
+                        <li class="mb-2"><a href="/employer/jobs"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">Manage
+                                Jobs</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2 col-md-3">
+                    <h6
+                        style="color: #e2e8f0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
+                        Company</h6>
+                    <ul class="list-unstyled" style="font-size: 0.9rem;">
+                        <li class="mb-2"><a href="#"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">About
+                                Us</a></li>
+                        <li class="mb-2"><a href="#"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">Privacy
+                                Policy</a></li>
+                        <li class="mb-2"><a href="#"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'"
+                                onmouseout="this.style.color='#64748b'">Terms</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2 col-md-3">
+                    <h6
+                        style="color: #e2e8f0; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
+                        Support</h6>
+                    <ul class="list-unstyled" style="font-size: 0.9rem;">
+                        <li class="mb-2"><a href="#"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">Help
+                                Center</a></li>
+                        <li class="mb-2"><a href="#"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'"
+                                onmouseout="this.style.color='#64748b'">Contact</a></li>
+                        <li class="mb-2"><a href="#"
+                                style="color: #64748b; text-decoration: none; transition: color 0.2s;"
+                                onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#64748b'">FAQ</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div style="border-top: 1px solid #1e293b; margin-top: 2rem; padding-top: 1.5rem; text-align: center;">
+                <p style="font-size: 0.8rem; color: #475569; margin: 0;">
+                    &copy; 2026 JobPortal. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="/static/vendor/js/bootstrap.bundle.min.js?v=2"></script>
+    <!-- Toast Notifications -->
+    <script src="/static/js/toast.js?v=2"></script>
+    <!-- Main JS -->
+    <script src="/static/js/main.js?v=2"></script>
+
+    <!-- Dynamic Navbar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbarLinks = document.getElementById('navbarLinks');
+            const navBrandLink = document.getElementById('navBrandLink');
+            const token = localStorage.getItem('access_token');
+            const role = localStorage.getItem('user_role');
+            const username = localStorage.getItem('username');
+            const homeUrl = getRoleHomeUrl(role);
+
+            if (token && role) {
+                navBrandLink.href = homeUrl;
+
+                let navItems = `
+                    <li class="nav-item">
+                        <a class="nav-link" href="${homeUrl}" style="color: #334155; font-weight: 500;">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>`;
+
+                if (role === 'jobseeker') {
+                    navItems += `
+                        <li class="nav-item">
+                            <a class="nav-link" href="/jobseeker/search" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-search"></i> Find Jobs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/jobseeker/applications" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-file-earmark-text"></i> Applications
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/jobseeker/dashboard" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>`;
+                } else if (role === 'employer') {
+                    navItems += `
+                        <li class="nav-item">
+                            <a class="nav-link" href="/employer/post-job" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-plus-circle"></i> Post Job
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/employer/jobs" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-briefcase"></i> My Jobs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/employer/dashboard" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>`;
+                } else if (role === 'admin') {
+                    navItems += `
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/users" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-people"></i> Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/jobs" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-briefcase"></i> Jobs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/dashboard" style="color: #334155; font-weight: 500;">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>`;
+                }
+
+                // User dropdown
+                navItems += `
+                    <li class="nav-item ms-lg-2">
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown"
+                                style="color: #0f172a; font-weight: 600;">
+                                <span style="background: linear-gradient(135deg, #1e40af, #0891b2); color: white; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
+                                    ${(username || 'U')[0].toUpperCase()}
+                                </span>
+                                ${username || 'Account'}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" style="border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-radius: 12px; padding: 0.5rem;">
+                                <li><a class="dropdown-item" href="${homeUrl}" style="border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                    <i class="bi bi-house-door"></i> Home
+                                </a></li>
+                                <li><a class="dropdown-item" href="${role === 'admin' ? '/admin/dashboard' : (role === 'employer' ? '/employer/dashboard' : '/jobseeker/dashboard')}" style="border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
+                                </a></li>
+                                <li><hr class="dropdown-divider" style="margin: 0.25rem 0;"></li>
+                                <li><a class="dropdown-item" href="#" onclick="logout(); return false;" style="border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.9rem; color: #dc2626;">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </a></li>
+                            </ul>
+                        </div>
+                    </li>`;
+
+                navbarLinks.innerHTML = navItems;
+            } else {
+                // Public nav
+                navbarLinks.innerHTML = `
+                    <li class="nav-item">
+                        <a class="nav-link" href="/" style="color: #334155; font-weight: 500;">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/jobseeker/search" style="color: #334155; font-weight: 500;">Find Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/auth/login" style="color: #334155; font-weight: 500;">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-sm" href="/auth/register"
+                            style="background: linear-gradient(135deg, #1e40af, #0891b2); color: white; padding: 0.45rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;">
+                            Sign Up
+                        </a>
+                    </li>`;
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

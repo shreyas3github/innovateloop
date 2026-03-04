@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Job Seeker | JobPortal{% endblock %}
+
+{% block content %}
+<!-- Welcome Hero -->
+<section class="hero text-center" style="padding: 3rem 0;">
+    <div class="container hero-content">
+        <h1 class="slide-up">
+            Welcome back, <span id="welcomeName">there</span>!
+        </h1>
+        <p class="slide-up">Your next opportunity is just a search away</p>
+        <a href="/jobseeker/search" class="btn btn-lg slide-up" style="background: white; color: var(--primary);">
+            <i class="bi bi-search"></i> Find Jobs
+        </a>
+    </div>
+</section>
+
+<!-- Stats Row -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-1">
+                    <div class="icon-box" style="background: var(--primary);">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div>
+                        <h4 id="myApplications">0</h4>
+                        <p>Applications</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-2">
+                    <div class="icon-box" style="background: var(--warning);">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <div>
+                        <h4 id="pendingCount">0</h4>
+                        <p>Pending</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-3">
+                    <div class="icon-box" style="background: var(--success);">
+                        <i class="bi bi-star"></i>
+                    </div>
+                    <div>
+                        <h4 id="shortlistedCount">0</h4>
+                        <p>Shortlisted</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card-mini slide-up stagger-4">
+                    <div class="icon-box" style="background: var(--info);">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+                    <div>
+                        <h4 id="totalJobsAvailable">0</h4>
+                        <p>Jobs Open</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Search -->
+        <div class="card mb-4 fade-in">
+            <div class="card-body p-3 p-md-4">
+                <form id="quickSearchForm" class="d-flex gap-2 flex-wrap">
+                    <div class="flex-grow-1">
+                        <input type="text" class="form-control" id="searchKeyword"
+                            placeholder="Job title, skill, or company...">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recommended Jobs -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-lightbulb text-primary"></i> Recommended For You</h5>
+            <a href="/jobseeker/search" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div id="recommendedJobsGrid" class="row g-3">
+            <div class="col-12 text-center py-4">
+                <div class="spinner-border text-primary" role="status"></div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="row g-3 mt-4">
+            <div class="col-sm-4">
+                <a href="/jobseeker/search" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-search" style="font-size: 2rem; color: var(--primary);"></i>
+                        <h6 class="mt-2 mb-1">Browse Jobs</h6>
+                        <small class="text-muted">Search by category & location</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-4">
+                <a href="/jobseeker/applications" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-file-earmark-check" style="font-size: 2rem; color: var(--success);"></i>
+                        <h6 class="mt-2 mb-1">My Applications</h6>
+                        <small class="text-muted">Track your progress</small>
+                    </div>
+                </a>
+            </div>
+            <div class="col-sm-4">
+                <a href="/jobseeker/dashboard" class="action-card">
+                    <div class="card h-100 text-center p-3">
+                        <i class="bi bi-speedometer2" style="font-size: 2rem; color: var(--secondary);"></i>
+                        <h6 class="mt-2 mb-1">Dashboard</h6>
+                        <small class="text-muted">Profile & activity</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    requireRole(['jobseeker']);
+
+    const username = localStorage.getItem('username');
+    if (username) document.getElementById('welcomeName').textContent = username;
+
+    document.getElementById('quickSearchForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const q = document.getElementById('searchKeyword').value;
+        window.location.href = '/jobseeker/search' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+
+    async function loadHomeData() {
+        let appliedIds = new Set();
+
+        try {
+            const apps = await apiRequest('/api/jobseeker/applications/', 'GET');
+            if (apps) {
+                document.getElementById('myApplications').textContent = apps.length;
+                document.getElementById('pendingCount').textContent = apps.filter(a => a.status === 'pending').length;
+                document.getElementById('shortlistedCount').textContent = apps.filter(a => a.status === 'shortlisted').length;
+                appliedIds = new Set(apps.map(a => a.job?.id));
+            }
+        } catch (e) { console.error(e); }
+
+        try {
+            const jobs = await apiRequest('/api/jobs/', 'GET', null, false);
+            if (jobs) {
+                document.getElementById('totalJobsAvailable').textContent = jobs.length;
+                const recommended = jobs.filter(j => j.is_active && !appliedIds.has(j.id)).slice(0, 6);
+                const grid = document.getElementById('recommendedJobsGrid');
+
+                if (recommended.length === 0) {
+                    grid.innerHTML = '<div class="col-12 text-center py-4"><p class="text-muted">No new jobs right now. Check back later!</p></div>';
+                } else {
+                    grid.innerHTML = recommended.map(job => `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card job-card h-100">
+                                <div class="card-body p-3">
+                                    <h6 class="mb-1">
+                                        <a href="/job/details?id=${job.id}" class="text-decoration-none">${job.title}</a>
+                                    </h6>
+                                    <p class="text-muted small mb-2">
+                                        <i class="bi bi-building"></i> ${job.employer?.company_name || 'Company'}
+                                    </p>
+                                    <div class="job-meta" style="font-size: 0.8rem;">
+                                        <span><i class="bi bi-geo-alt"></i> ${job.location}</span>
+                                        <span><i class="bi bi-briefcase"></i> ${job.employment_type || 'Full-time'}</span>
+                                    </div>
+                                    <a href="/job/details?id=${job.id}" class="btn btn-sm btn-outline-primary w-100 mt-2">View</a>
+                                </div>
+                            </div>
+                        </div>`).join('');
+                }
+            }
+        } catch (e) {
+            document.getElementById('recommendedJobsGrid').innerHTML = '<div class="col-12 text-center py-4"><p class="text-muted">Unable to load jobs</p></div>';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadHomeData);
+</script>
+{% endblock %}

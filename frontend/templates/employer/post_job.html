@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Post Job - Employer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg">
+                <div class="card-header">
+                    <h2 class="mb-0"><i class="bi bi-plus-circle"></i> Post a New Job</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form id="postJobForm">
+                        <!-- Basic Information -->
+                        <h5 class="mb-3 text-gradient">Basic Information</h5>
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Job Title *</label>
+                            <input type="text" class="form-control" id="title" name="title" required
+                                placeholder="e.g., Senior Software Engineer">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="employment_type" class="form-label">Employment Type *</label>
+                                <select class="form-control" id="employment_type" name="employment_type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="full-time">Full-time</option>
+                                    <option value="part-time">Part-time</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="freelance">Freelance</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="experience_level" class="form-label">Experience Level *</label>
+                                <select class="form-control" id="experience_level" name="experience_level" required>
+                                    <option value="">Select Level</option>
+                                    <option value="entry">Entry Level</option>
+                                    <option value="mid">Mid Level</option>
+                                    <option value="senior">Senior Level</option>
+                                    <option value="executive">Executive</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Location *</label>
+                                <input type="text" class="form-control" id="location" name="location" required
+                                    placeholder="e.g., New York, NY">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="remote_option" class="form-label">Work Mode *</label>
+                                <select class="form-control" id="remote_option" name="remote_option" required>
+                                    <option value="">Select Mode</option>
+                                    <option value="on-site">On-site</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Job Details -->
+                        <h5 class="mb-3 mt-4 text-gradient">Job Details</h5>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Job Description *</label>
+                            <textarea class="form-control" id="description" name="description" rows="5" required
+                                placeholder="Describe the role, team, and what makes this opportunity great..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="requirements" class="form-label">Requirements</label>
+                            <textarea class="form-control" id="requirements" name="requirements" rows="4"
+                                placeholder="List the required qualifications, skills, and experience..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="responsibilities" class="form-label">Responsibilities</label>
+                            <textarea class="form-control" id="responsibilities" name="responsibilities" rows="4"
+                                placeholder="Describe the day-to-day responsibilities..."></textarea>
+                        </div>
+
+                        <!-- Compensation -->
+                        <h5 class="mb-3 mt-4 text-gradient">Compensation</h5>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="salary_min" class="form-label">Minimum Salary</label>
+                                <input type="number" class="form-control" id="salary_min" name="salary_min"
+                                    placeholder="50000" step="1000">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="salary_max" class="form-label">Maximum Salary</label>
+                                <input type="number" class="form-control" id="salary_max" name="salary_max"
+                                    placeholder="80000" step="1000">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="salary_display" class="form-label">Display As</label>
+                                <input type="text" class="form-control" id="salary_display" name="salary_display"
+                                    placeholder="e.g., Competitive, $50k-$80k">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="benefits" class="form-label">Benefits (comma-separated)</label>
+                            <input type="text" class="form-control" id="benefits" name="benefits"
+                                placeholder="Health Insurance, 401k, Remote Work, Flexible Hours">
+                            <small class="text-muted">Separate multiple benefits with commas</small>
+                        </div>
+
+                        <!-- Additional Settings -->
+                        <h5 class="mb-3 mt-4 text-gradient">Additional Settings</h5>
+
+                        <div class="mb-3">
+                            <label for="application_deadline" class="form-label">Application Deadline</label>
+                            <input type="datetime-local" class="form-control" id="application_deadline"
+                                name="application_deadline">
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="is_featured" name="is_featured">
+                            <label class="form-check-label" for="is_featured">
+                                Feature this job (appears at top of listings)
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="is_active" name="is_active" checked>
+                            <label class="form-check-label" for="is_active">
+                                Publish immediately
+                            </label>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <span id="submitText"><i class="bi bi-check-circle"></i> Post Job</span>
+                                <span id="submitSpinner" class="spinner-border spinner-border-sm"
+                                    style="display: none;"></span>
+                            </button>
+                            <a href="/employer/dashboard" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    if (!localStorage.getItem('access_token') || localStorage.getItem('user_role') !== 'employer') {
+        window.location.href = '/auth/login';
+    }
+</script>
+<script src="/static/js/employer.js?v=2"></script>
+{% endblock %}

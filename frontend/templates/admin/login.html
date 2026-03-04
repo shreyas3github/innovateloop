@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <h2 class="mb-0">Admin Portal</h2>
+                    <small>Secure Access Only</small>
+                </div>
+                <div class="card-body p-5">
+                    <form id="adminLoginForm">
+                        <div class="mb-4">
+                            <label for="username" class="form-label fw-bold">Admin Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                                <input type="text" class="form-control" id="username" name="username" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 py-2">
+                            <span id="submitText">Login to Dashboard</span>
+                            <span id="submitSpinner" class="spinner-border spinner-border-sm"
+                                style="display: none;"></span>
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted">Need access? <a href="/admin/register"
+                                class="text-decoration-none">Register as Admin</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/admin.js?v=2"></script>
+<script>
+    // Initialize admin login handler
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof handleAdminLogin === 'function') {
+            handleAdminLogin();
+        }
+    });
+</script>
+{% endblock %}

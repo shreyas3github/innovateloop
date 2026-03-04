@@ -1,0 +1,7 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Built files are committed for deployment
+# Uncomment below if you want to exclude them
+# static/vendor/

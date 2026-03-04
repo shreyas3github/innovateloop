@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications - Job Seeker{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">My Applications</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div id="applicationsList">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    if (!localStorage.getItem('access_token') || localStorage.getItem('user_role') !== 'jobseeker') {
+        window.location.href = '/auth/login';
+    }
+</script>
+<script src="/static/js/jobseeker.js?v=2"></script>
+{% endblock %}

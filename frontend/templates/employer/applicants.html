@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Job Applicants - Employer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Job Applicants</h2>
+
+    <div id="applicantsList">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    if (!localStorage.getItem('access_token') || localStorage.getItem('user_role') !== 'employer') {
+        window.location.href = '/auth/login';
+    }
+    requireRole(['employer']);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const jobId = urlParams.get('job_id');
+
+    if (!jobId) {
+        showAlert('Job ID is missing', 'danger');
+    } else {
+        async function loadApplicants() {
+            try {
+                const applicants = await apiRequest(`/api/employer/jobs/${jobId}/applicants/`, 'GET');
+                if (applicants) {
+                    displayApplicants(applicants);
+                }
+            } catch (error) {
+                showAlert('Error loading applicants', 'danger');
+            }
+        }
+
+        function displayApplicants(applicants) {
+            const container = document.getElementById('applicantsList');
+
+            if (!applicants || applicants.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">No applicants for this job yet.</div>';
+                return;
+            }
+
+            const table = `
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Applied Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${applicants.map(app => `
+                        <tr>
+                            <td>${app.applicant.first_name} ${app.applicant.last_name || ''} (${app.applicant.username})</td>
+                            <td>${app.applicant.email}</td>
+                            <td>${formatDate(app.applied_at)}</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" onclick="contactApplicant(${app.applicant.id})">
+                                    Contact
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+
+            container.innerHTML = table;
+        }
+
+        function contactApplicant(applicantId) {
+            showAlert('Messaging feature coming soon!', 'info');
+        }
+
+        loadApplicants();
+    }
+</script>
+{% endblock %}

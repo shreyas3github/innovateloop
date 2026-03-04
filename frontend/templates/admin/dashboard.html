@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Admin{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <!-- Statistics Grid -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h3 id="totalUsers">0</h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--secondary-color), #059669);">
+                <h3 id="totalJobs">0</h3>
+                <p>Total Jobs</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--warning-color), #D97706);">
+                <h3 id="totalApplications">0</h3>
+                <p>Applications</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--danger-color), #DC2626);">
+                <h3 id="blockedUsers">0</h3>
+                <p>Blocked Users</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mb-4 d-flex gap-3">
+        <a href="/admin/users" class="btn btn-primary">
+            <i class="bi bi-people"></i> Manage Users
+        </a>
+        <a href="/admin/jobs" class="btn btn-outline-primary">
+            <i class="bi bi-briefcase"></i> Manage Jobs
+        </a>
+    </div>
+
+    <!-- Role Distribution -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">User Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div id="userDistribution">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Activity</h5>
+                </div>
+                <div class="card-body">
+                    <div id="recentActivity">
+                        <div class="text-center py-3">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    if (!localStorage.getItem('access_token') || localStorage.getItem('user_role') !== 'admin') {
+        window.location.href = '/auth/login';
+    }
+</script>
+<script src="/static/js/admin.js?v=2"></script>
+{% endblock %}

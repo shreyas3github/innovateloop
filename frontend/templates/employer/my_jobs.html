@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}My Jobs - Employer{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">My Job Postings</h2>
+
+    <div class="mb-3">
+        <a href="/employer/post-job" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Post New Job
+        </a>
+    </div>
+
+    <div id="jobsList">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    if (!localStorage.getItem('access_token') || localStorage.getItem('user_role') !== 'employer') {
+        window.location.href = '/auth/login';
+    }
+    requireRole(['employer']);
+
+    async function loadJobs() {
+        try {
+            const jobs = await apiRequest('/api/employer/jobs/', 'GET');
+            if (jobs) {
+                displayJobs(Array.isArray(jobs) ? jobs : (jobs.results || []));
+            }
+        } catch (error) {
+            showAlert('Error loading jobs', 'danger');
+        }
+    }
+
+    function displayJobs(jobs) {
+        const container = document.getElementById('jobsList');
+
+        if (!jobs || jobs.length === 0) {
+            container.innerHTML = '<div class="alert alert-info">You haven\'t posted any jobs yet.</div>';
+            return;
+        }
+
+        container.innerHTML = jobs.map(job => `
+        <div class="card job-card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5>${job.title}</h5>
+                        <div class="job-meta">
+                            <span><i class="bi bi-geo-alt"></i> ${job.location}</span>
+                            <span><i class="bi bi-briefcase"></i> ${job.employment_type || ''}</span>
+                            <span><i class="bi bi-people"></i> ${job.applications_count || 0} applicants</span>
+                        </div>
+                        <p class="mt-2 mb-0">${(job.description || '').substring(0, 150)}...</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewApplicants(${job.id})">
+                            View Applicants
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteJob(${job.id})">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    }
+
+    async function deleteJob(jobId) {
+        if (!confirm('Are you sure you want to delete this job?')) return;
+
+        try {
+            await apiRequest(`/api/employer/jobs/${jobId}/delete/`, 'DELETE');
+            showAlert('Job deleted successfully', 'success');
+            loadJobs();
+        } catch (error) {
+            showAlert('Error deleting job', 'danger');
+        }
+    }
+
+    function viewApplicants(jobId) {
+        window.location.href = `/employer/applicants?job_id=${jobId}`;
+    }
+
+    loadJobs();
+</script>
+{% endblock %}

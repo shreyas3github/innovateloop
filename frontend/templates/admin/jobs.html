@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Jobs - Admin | JobPortal{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h4 class="mb-1"><i class="bi bi-briefcase-fill text-primary"></i> Job Management</h4>
+            <small class="text-muted"><span id="jobsCount">0</span> jobs total</small>
+        </div>
+        <a href="/admin/home" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="card mb-4">
+        <div class="card-body p-3">
+            <div class="row g-2">
+                <div class="col-12 col-md-8">
+                    <input type="text" class="form-control" id="jobSearchInput"
+                        placeholder="Search by title or company...">
+                </div>
+                <div class="col-12 col-md-4">
+                    <select class="form-control" id="jobStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jobs Table -->
+    <div class="card">
+        <div class="card-body p-3">
+            <div id="jobsList">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="text-muted mt-2 small">Loading jobs...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    if (!localStorage.getItem('access_token') || localStorage.getItem('user_role') !== 'admin') {
+        window.location.href = '/auth/login';
+    }
+</script>
+<script src="/static/js/admin.js?v=2"></script>
+{% endblock %}

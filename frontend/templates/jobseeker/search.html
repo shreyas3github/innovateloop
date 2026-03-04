@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Job Search - Job Portal{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-gradient mb-4"><i class="bi bi-search"></i> Search Jobs</h2>
+
+    <!-- Search Filters -->
+    <div class="card shadow mb-4">
+        <div class="card-body p-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Keyword</label>
+                    <input type="text" class="form-control" id="searchKeyword"
+                        placeholder="Job title, skills, company...">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control" id="searchLocation" placeholder="City, state, or remote">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Employment Type</label>
+                    <select class="form-control" id="searchType">
+                        <option value="">All Types</option>
+                        <option value="full-time">Full-time</option>
+                        <option value="part-time">Part-time</option>
+                        <option value="contract">Contract</option>
+                        <option value="internship">Internship</option>
+                        <option value="freelance">Freelance</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Experience Level</label>
+                    <select class="form-control" id="searchLevel">
+                        <option value="">All Levels</option>
+                        <option value="entry">Entry Level</option>
+                        <option value="mid">Mid Level</option>
+                        <option value="senior">Senior Level</option>
+                        <option value="executive">Executive</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Work Mode</label>
+                    <select class="form-control" id="searchRemote">
+                        <option value="">All Modes</option>
+                        <option value="on-site">On-site</option>
+                        <option value="remote">Remote</option>
+                        <option value="hybrid">Hybrid</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" onclick="searchJobs()">
+                        <i class="bi bi-search"></i> Search Jobs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 id="resultsCount" class="mb-0">Loading jobs...</h5>
+        <select class="form-select w-auto" id="sortBy" onchange="searchJobs()">
+            <option value="recent">Most Recent</option>
+            <option value="salary">Highest Salary</option>
+            <option value="popular">Most Popular</option>
+        </select>
+    </div>
+
+    <!-- Job Listings -->
+    <div id="jobListings">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let allJobs = [];
+
+    async function loadJobs() {
+        try {
+            const jobs = await apiRequest('/api/jobs/', 'GET', null, false);
+            if (jobs) {
+                allJobs = jobs;
+                displayJobs(jobs);
+            }
+        } catch (error) {
+            document.getElementById('jobListings').innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-circle"></i> Error loading jobs. Please try again.
+                </div>
+            `;
+        }
+    }
+
+    function searchJobs() {
+        const keyword = document.getElementById('searchKeyword').value.toLowerCase();
+        const location = document.getElementById('searchLocation').value.toLowerCase();
+        const type = document.getElementById('searchType').value;
+        const level = document.getElementById('searchLevel').value;
+        const remote = document.getElementById('searchRemote').value;
+
+        let filtered = allJobs.filter(job => {
+            const matchKeyword = !keyword ||
+                job.title.toLowerCase().includes(keyword) ||
+                job.description.toLowerCase().includes(keyword) ||
+                job.employer.company_name.toLowerCase().includes(keyword);
+
+            const matchLocation = !location || job.location.toLowerCase().includes(location);
+            const matchType = !type || job.employment_type === type;
+            const matchLevel = !level || job.experience_level === level;
+            const matchRemote = !remote || job.remote_option === remote;
+
+            return matchKeyword && matchLocation && matchType && matchLevel && matchRemote;
+        });
+
+        // Sort
+        const sortBy = document.getElementById('sortBy').value;
+        if (sortBy === 'recent') {
+            filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        } else if (sortBy === 'salary') {
+            filtered.sort((a, b) => (b.salary_max || 0) - (a.salary_max || 0));
+        } else if (sortBy === 'popular') {
+            filtered.sort((a, b) => (b.views_count || 0) - (a.views_count || 0));
+        }
+
+        displayJobs(filtered);
+    }
+
+    function displayJobs(jobs) {
+        const container = document.getElementById('jobListings');
+        document.getElementById('resultsCount').textContent = `${jobs.length} job${jobs.length !== 1 ? 's' : ''} found`;
+
+        if (jobs.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox" style="font-size: 4rem; color: var(--gray-300);"></i>
+                    <h5 class="mt-3">No jobs found</h5>
+                    <p class="text-muted">Try adjusting your search filters</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = jobs.map(job => {
+            let salaryText = 'Salary not disclosed';
+            if (job.salary_display) {
+                salaryText = job.salary_display;
+            } else if (job.salary_min && job.salary_max) {
+                salaryText = `$${job.salary_min.toLocaleString()} - $${job.salary_max.toLocaleString()}`;
+            }
+
+            return `
+                <div class="card job-card mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="flex-grow-1">
+                                        <h5 class="mb-2">
+                                            <a href="/job/details?id=${job.id}" class="text-decoration-none">
+                                                ${job.title}
+                                            </a>
+                                            ${job.is_featured ? '<span class="badge badge-gradient ms-2">Featured</span>' : ''}
+                                        </h5>
+                                        <h6 class="text-muted mb-2">
+                                            <i class="bi bi-building"></i> ${job.employer.company_name}
+                                        </h6>
+                                        <div class="job-meta">
+                                            <span><i class="bi bi-geo-alt"></i> ${job.location}</span>
+                                            <span><i class="bi bi-briefcase"></i> ${formatEmploymentType(job.employment_type)}</span>
+                                            <span><i class="bi bi-bar-chart"></i> ${formatExperienceLevel(job.experience_level)}</span>
+                                            <span><i class="bi bi-house"></i> ${formatRemoteOption(job.remote_option)}</span>
+                                        </div>
+                                        <p class="text-muted mt-2 mb-0" style="font-size: 0.9rem;">
+                                            ${job.description.substring(0, 150)}...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="mb-2">
+                                    <strong class="text-primary">${salaryText}</strong>
+                                </div>
+                                <small class="text-muted d-block mb-3">
+                                    Posted ${formatDate(job.created_at)}
+                                </small>
+                                <a href="/job/details?id=${job.id}" class="btn btn-primary btn-sm w-100">
+                                    <i class="bi bi-eye"></i> View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function formatEmploymentType(type) {
+        const types = {
+            'full-time': 'Full-time',
+            'part-time': 'Part-time',
+            'contract': 'Contract',
+            'internship': 'Internship',
+            'freelance': 'Freelance'
+        };
+        return types[type] || type;
+    }
+
+    function formatExperienceLevel(level) {
+        const levels = {
+            'entry': 'Entry Level',
+            'mid': 'Mid Level',
+            'senior': 'Senior Level',
+            'executive': 'Executive'
+        };
+        return levels[level] || level;
+    }
+
+    function formatRemoteOption(option) {
+        const options = {
+            'on-site': 'On-site',
+            'remote': 'Remote',
+            'hybrid': 'Hybrid'
+        };
+        return options[option] || option;
+    }
+
+    // Load jobs on page load
+    document.addEventListener('DOMContentLoaded', loadJobs);
+</script>
+{% endblock %}

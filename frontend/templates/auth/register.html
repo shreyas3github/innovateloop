@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - JobPortal{% endblock %}
+
+{% block content %}
+<div style="min-height: 85vh; display: flex; align-items: center; background: #f8fafc; padding: 2rem 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <!-- Card -->
+                <div
+                    style="background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; overflow: hidden;">
+                    <!-- Header -->
+                    <div
+                        style="background: linear-gradient(135deg, #0f172a, #1e3a5f); padding: 2rem 2.5rem; text-align: center;">
+                        <div
+                            style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.1); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.8rem;">
+                            <i class="bi bi-person-plus-fill" style="color: #38bdf8; font-size: 1.3rem;"></i>
+                        </div>
+                        <h2 style="color: white; font-weight: 700; font-size: 1.5rem; margin: 0;">Create Account</h2>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0.3rem 0 0;">Join thousands of
+                            professionals on JobPortal</p>
+                    </div>
+
+                    <!-- Form -->
+                    <div style="padding: 2rem 2.5rem;">
+                        <form id="registerForm">
+                            <!-- Role Selection -->
+                            <div class="mb-3">
+                                <label for="role" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                    class="form-label">I am a *</label>
+                                <select class="form-control" id="role" name="role" required
+                                    style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                    <option value="">Select Role</option>
+                                    <option value="jobseeker">Job Seeker</option>
+                                    <option value="employer">Employer</option>
+                                </select>
+                            </div>
+
+                            <!-- Basic Info -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="last_name" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="username" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                    class="form-label">Username *</label>
+                                <input type="text" class="form-control" id="username" name="username" required
+                                    style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;"
+                                    placeholder="Choose a unique username">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                    class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required
+                                    style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;"
+                                    placeholder="your@email.com">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                    class="form-label">Password *</label>
+                                <input type="password" class="form-control" id="password" name="password" required
+                                    minlength="6"
+                                    style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;"
+                                    placeholder="Minimum 6 characters">
+                            </div>
+
+                            <!-- Job Seeker Fields -->
+                            <div id="jobseekerFields" style="display: none;">
+                                <hr style="border-color: #e2e8f0; margin: 1.5rem 0;">
+                                <h6 style="font-weight: 700; color: #0f172a; margin-bottom: 1rem;">
+                                    <i class="bi bi-person-workspace" style="color: #1e40af;"></i> Job Seeker Details
+                                </h6>
+                                <div class="mb-3">
+                                    <label for="phone" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="skills" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Skills</label>
+                                    <textarea class="form-control" id="skills" name="skills" rows="2"
+                                        placeholder="E.g., Python, JavaScript, Communication"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="experience" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Experience</label>
+                                    <input type="text" class="form-control" id="experience" name="experience"
+                                        placeholder="E.g., 2 years, Fresher"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="resume" style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Resume (PDF)</label>
+                                    <input type="file" class="form-control" id="resume" name="resume"
+                                        accept=".pdf,.doc,.docx"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                </div>
+                            </div>
+
+                            <!-- Employer Fields -->
+                            <div id="employerFields" style="display: none;">
+                                <hr style="border-color: #e2e8f0; margin: 1.5rem 0;">
+                                <h6 style="font-weight: 700; color: #0f172a; margin-bottom: 1rem;">
+                                    <i class="bi bi-building" style="color: #d97706;"></i> Company Details
+                                </h6>
+                                <div class="mb-3">
+                                    <label for="company_name"
+                                        style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Company Name *</label>
+                                    <input type="text" class="form-control" id="company_name" name="company_name"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="company_description"
+                                        style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                        class="form-label">Company Description</label>
+                                    <textarea class="form-control" id="company_description" name="company_description"
+                                        rows="3"
+                                        style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;"></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="industry"
+                                            style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                            class="form-label">Industry</label>
+                                        <input type="text" class="form-control" id="industry" name="industry"
+                                            placeholder="E.g., IT, Finance"
+                                            style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="website"
+                                            style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                            class="form-label">Website</label>
+                                        <input type="url" class="form-control" id="website" name="website"
+                                            placeholder="https://example.com"
+                                            style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="contact_email"
+                                            style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                            class="form-label">Contact Email</label>
+                                        <input type="email" class="form-control" id="contact_email" name="contact_email"
+                                            style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="employer_phone"
+                                            style="font-weight: 600; color: #0f172a; font-size: 0.9rem;"
+                                            class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="employer_phone" name="employer_phone"
+                                            style="border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-100 mt-3"
+                                style="background: linear-gradient(135deg, #1e40af, #0891b2); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: opacity 0.2s;"
+                                onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                                <span id="submitText">Create Account</span>
+                                <span id="submitSpinner" class="spinner-border spinner-border-sm"
+                                    style="display: none;"></span>
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <p style="color: #64748b; font-size: 0.9rem;">Already have an account? <a href="/auth/login"
+                                    style="color: #1e40af; font-weight: 600; text-decoration: none;">Login here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/auth.js?v=2"></script>
+{% endblock %}

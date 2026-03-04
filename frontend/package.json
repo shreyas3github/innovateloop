@@ -1,0 +1,30 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "Job Portal Frontend",
+  "main": "index.js",
+  "scripts": {
+    "copy:bootstrap-css": "copyfiles -f node_modules/bootstrap/dist/css/bootstrap.min.css static/vendor/css",
+    "copy:bootstrap-js": "copyfiles -f node_modules/bootstrap/dist/js/bootstrap.bundle.min.js static/vendor/js",
+    "copy:bootstrap-icons": "copyfiles -f node_modules/bootstrap-icons/font/fonts/* static/vendor/fonts && copyfiles -f node_modules/bootstrap-icons/font/bootstrap-icons.css static/vendor/css",
+    "build": "npm run copy:bootstrap-css && npm run copy:bootstrap-js && npm run copy:bootstrap-icons",
+    "watch": "browser-sync start --proxy 'localhost:8000' --files 'templates/**/*.html, static/**/*.css, static/**/*.js' --no-notify",
+    "dev": "concurrently \"npm run watch\" \"cd .. && python manage.py runserver\"",
+    "setup": "npm run build && echo Setup complete! Run 'npm run dev' to start development."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "aos": "^2.3.4",
+    "bootstrap": "^5.3.0",
+    "bootstrap-icons": "^1.13.1",
+    "chart.js": "^4.5.1"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "concurrently": "^9.2.1",
+    "copyfiles": "^2.4.1"
+  }
+}
